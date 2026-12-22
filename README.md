@@ -24,7 +24,7 @@ Grup55-letimSistemleri/
 ├── Makefile
 ├── README.md
 ├── configs/
-│	└── deney1.txt - deney5.txt 	# 5 tane deneyin txt dosyalarının hepsi burda
+│	└── deney1_dusuk_yuk.txt - deney5_dongusel_bagimlilik.txt 	# 5 tane deneyin txt dosyalarının hepsi burda
 ├── docs/
 │   └── REPORT.pdf					# rapor 
 └── src/
@@ -44,7 +44,7 @@ Proje C dilinde geliştirilmiştir ve `make` aracı ile derlenir.
 make
 
 # Belirli bir deney dosyası ile çalıştırmak için
-./proje configs/deney1.txt
+./proje configs/deney1_dusuk_yuk.txt
 
 # Derleme dosyalarını temizlemek için
 make clean
@@ -52,7 +52,7 @@ make clean
 
 ## Deney Senaryoları
 
-Tüm deneyler 60 saniye (`t:60`) süreyle çalıştırılır:
+Tüm deneyler 60 saniye süreyle çalıştırılır:
 
 1. **Deney 1 (Düşük Yük):** 2 Üretici (10 ms), 2 Tüketici (10 ms), `A[6]`
 2. **Deney 2 (Yüksek Yük):** 10 Üretici (10 ms), 10 Tüketici (10 ms), `A[20]`
