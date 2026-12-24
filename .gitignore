@@ -1,0 +1,15 @@
+# Derleme çıktıları ve geçici dosyalar
+build/
+proje
+proje.exe
+*.o
+*.out
+*.exe
+*.log
+
+# İşletim sistemi ve editör geçici dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~

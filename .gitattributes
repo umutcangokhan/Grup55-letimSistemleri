@@ -1,0 +1,5 @@
+# WSL / Linux ve Windows ortamlari arasinda satir sonu (LF) uyumlulugu
+Makefile text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
