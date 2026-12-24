@@ -30,6 +30,10 @@ Grup55-letimSistemleri/
 └── src/
     ├── producer.c
     ├── consumer.c
+    ├── deadlock.c					# kilitlenme tespiti
+    ├── deadlock.h
+    ├── log.c						# loglama
+    ├── log.h
     └── common/
         ├── utils.c
         └── utils.h
