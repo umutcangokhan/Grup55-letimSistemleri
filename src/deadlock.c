@@ -18,7 +18,11 @@
 #include <string.h>
 #include <time.h>
 
-#define DILIM_MS 50          /* bekleyenlerin dur/kurban kontrol aralığı */
+#define KILIT_DILIM_MS 50    /* kilit bekleyenin dur/kurban kontrol aralığı */
+/* Koşul bekleyen normalde sinyalle uyanır; bu süre yalnızca kaçan sinyale
+ * karşı güvencedir. Kısa tutulursa bekleyenler sürekli sıranın sonuna geçer
+ * ve öğeler iş parçacıklarına adil dağılmaz. */
+#define KOSUL_DILIM_MS 1000
 
 typedef struct {
     char ad[16];
@@ -28,6 +32,7 @@ typedef struct {
     unsigned long aday;      /* önceki kontrolde kilitli görülen sıra */
     unsigned long raporlu;   /* daha önce raporlanan sıra */
     int kurban;
+    pthread_cond_t *kosul;   /* üzerinde uyuduğu koşul değişkeni, yoksa NULL */
     double bekleme_basi;
     double toplam_bekleme;   /* bloke olunan toplam süre (ms) */
     unsigned long bekleme_sayisi;
@@ -168,6 +173,7 @@ static void kontrol_et(void)
         for (int i = 0; i < n; i++) ip[dongu[i]].raporlu = ip[dongu[i]].sira;
         if (kurtarma) {
             ip[dongu[0]].kurban = 1;
+            if (ip[dongu[0]].kosul) pthread_cond_broadcast(ip[dongu[0]].kosul);
             log_yaz(1, "IZLEYICI", "KURTARMA", "kurban secildi: %s", ip[dongu[0]].ad);
         }
     }
@@ -207,6 +213,8 @@ void dl_durdur(void)
     pthread_mutex_lock(&g);
     durdu = 1;
     bitis_ms = log_zaman_ms();
+    for (int t = 0; t < ip_n; t++)      /* uyuyan herkesi uyandır */
+        if (ip[t].kosul) pthread_cond_broadcast(ip[t].kosul);
     pthread_mutex_unlock(&g);
     if (izleyici_var) pthread_join(izleyici, NULL);
     izleyici_var = 0;
@@ -255,12 +263,13 @@ static int kesinti(void)
     return s;
 }
 
-/* Şu andan DILIM_MS sonrası (timedlock / timedwait için) */
-static struct timespec dilim_sonu(void)
+/* Şu andan ms sonrası (timedlock / timedwait için) */
+static struct timespec dilim_sonu(int ms)
 {
     struct timespec z;
     clock_gettime(CLOCK_REALTIME, &z);
-    z.tv_nsec += DILIM_MS * 1000000L;
+    z.tv_sec += ms / 1000;
+    z.tv_nsec += (ms % 1000) * 1000000L;
     if (z.tv_nsec >= 1000000000L) {
         z.tv_sec++;
         z.tv_nsec -= 1000000000L;
@@ -280,7 +289,7 @@ int dl_kilitle(pthread_mutex_t *m, int k)
         log_yaz(0, ip[ben].ad, "KILIT_BEKLIYOR", "%s", kay[k].ad);
 
         for (;;) {
-            struct timespec son = dilim_sonu();
+            struct timespec son = dilim_sonu(KILIT_DILIM_MS);
             if (pthread_mutex_timedlock(m, &son) == 0) break;
             if ((sonuc = kesinti()) != DL_TAMAM) break;
         }
@@ -315,14 +324,16 @@ int dl_kosul_bekle(pthread_cond_t *c, pthread_mutex_t *m, int kilit_id,
     pthread_mutex_lock(&g);
     kay[kilit_id].sahip = -1;         /* cond_wait kilidi bırakır */
     bekleme_basla(kosul_id);
+    ip[ben].kosul = c;
     pthread_mutex_unlock(&g);
 
     while (engel(arg) && (sonuc = kesinti()) == DL_TAMAM) {
-        struct timespec son = dilim_sonu();
+        struct timespec son = dilim_sonu(KOSUL_DILIM_MS);
         pthread_cond_timedwait(c, m, &son);
     }
     pthread_mutex_lock(&g);
     bekleme_bitir();
+    ip[ben].kosul = NULL;
     kay[kilit_id].sahip = ben;
     pthread_mutex_unlock(&g);
     return sonuc;
