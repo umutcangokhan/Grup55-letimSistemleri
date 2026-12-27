@@ -1,0 +1,168 @@
+======================================================================
+  ÖRNEK DETAYLI TERMİNAL ÇIKTISI (ÜRETİM, TÜKETİM, KİLİT VE DEADLOCK)
+======================================================================
+
+--- [BÖLÜM 1: Deney 1 Canlı Üretim / Tüketim / Mutex Kilit Logları] ---
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney1_dusuk_yuk.txt
+  Çalışma Süresi (t)   : 1 saniye
+  Çalışma Modu         : GÜVENLİ SENKRONİZASYON MODU (Mutex + Semafor)
+  Aktif Tamponlar      : A[6] 
+  Toplam İş Parçacığı  : 4 (2 Üretici, 2 Salt Tüketici, 0 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - C1   : Tüketici                    | A -> C1           | 10 ms
+  - C2   : Tüketici                    | A -> C2           | 10 ms
+======================================================================
+[     0.837 ms] [SISTEM  ] BILGI          Simülasyon başlatılıyor (4 iş parçacığı, süre: 1 sn)...
+[     2.454 ms] [P1      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: A, Aralık: 10 ms).
+[     2.493 ms] [P2      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: A, Aralık: 10 ms).
+[     2.557 ms] [C1      ] BILGI          Tüketici iş parçacığı başlatıldı (Kaynak Tampon: A, Süre: 10 ms).
+[     2.573 ms] [C1      ] SENKRON        İş parçacığı C1, A_kilit kilidini aldı.
+[     2.580 ms] [C1      ] SENKRON        A tamponu BOŞ (0/6); iş parçacığı C1 veri üretilmesini bekliyor.
+[     2.596 ms] [C2      ] BILGI          Tüketici iş parçacığı başlatıldı (Kaynak Tampon: A, Süre: 10 ms).
+[     2.610 ms] [C2      ] SENKRON        İş parçacığı C2, A_kilit kilidini aldı.
+[     2.617 ms] [C2      ] SENKRON        A tamponu BOŞ (0/6); iş parçacığı C2 veri üretilmesini bekliyor.
+[    17.073 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini aldı.
+[    17.098 ms] [P2      ] URETIM         A tamponuna veri eklendi -> Öğe: 1 (Doluluk: 1/6)
+[    17.188 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini bıraktı.
+[    17.245 ms] [C1      ] TUKETIM        A tamponundan veri alındı ve silindi <- Öğe: 1 (Doluluk: 0/6)
+[    17.263 ms] [C1      ] SENKRON        İş parçacığı C1, A_kilit kilidini bıraktı.
+[    17.280 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini aldı.
+[    17.289 ms] [P1      ] URETIM         A tamponuna veri eklendi -> Öğe: 2 (Doluluk: 1/6)
+[    17.305 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini bıraktı.
+[    17.312 ms] [C2      ] TUKETIM        A tamponundan veri alındı ve silindi <- Öğe: 2 (Doluluk: 0/6)
+[    17.325 ms] [C2      ] SENKRON        İş parçacığı C2, A_kilit kilidini bıraktı.
+[    29.023 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini aldı.
+[    29.068 ms] [P2      ] URETIM         A tamponuna veri eklendi -> Öğe: 3 (Doluluk: 1/6)
+[    29.085 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini bıraktı.
+[    29.127 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini aldı.
+[    29.139 ms] [P1      ] URETIM         A tamponuna veri eklendi -> Öğe: 4 (Doluluk: 2/6)
+[    29.152 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini bıraktı.
+[    29.182 ms] [C1      ] SENKRON        İş parçacığı C1, A_kilit kilidini aldı.
+[    29.191 ms] [C1      ] TUKETIM        A tamponundan veri alındı ve silindi <- Öğe: 3 (Doluluk: 1/6)
+[    29.219 ms] [C1      ] SENKRON        İş parçacığı C1, A_kilit kilidini bıraktı.
+[    29.251 ms] [C2      ] SENKRON        İş parçacığı C2, A_kilit kilidini aldı.
+[    29.260 ms] [C2      ] TUKETIM        A tamponundan veri alındı ve silindi <- Öğe: 4 (Doluluk: 0/6)
+[    29.270 ms] [C2      ] SENKRON        İş parçacığı C2, A_kilit kilidini bıraktı.
+  ... (ara satırlar kısaltıldı) ...
+[  1022.174 ms] [C2      ] BILGI          Tüketici iş parçacığı sonlandı (Toplam tüketilen öğe: 64).
+
+--- Kilitlenme Analizi ve Kaynak Çekişmesi Raporu ---
+[  1023.093 ms] [OZET    ] KILITLENME     toplam 0, siklik 0.00/dakika
+[  1023.104 ms] [OZET    ] BLOKE_SURE     P1   toplam 11.1 ms, 49 bekleme, ort 0.23 ms
+[  1023.112 ms] [OZET    ] BLOKE_SURE     P2   toplam 11.1 ms, 45 bekleme, ort 0.25 ms
+[  1023.170 ms] [OZET    ] BLOKE_SURE     C1   toplam 30.4 ms, 75 bekleme, ort 0.41 ms
+[  1023.177 ms] [OZET    ] BLOKE_SURE     C2   toplam 42.9 ms, 76 bekleme, ort 0.57 ms
+[  1023.183 ms] [OZET    ] CEKISME        A_kilit: 184
+
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 1.007 saniye
+  Log Dosyası                   : proje.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite:  6] | Eklenen:    128 | Silinen:    128 | Kalan:  0/ 6
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:    64 | Tüketim:     0 | Ort.Bekleme:    0.22 ms | Bloke:     2.10 ms
+  - P2   (Üretici                    ) | Üretim:    64 | Tüketim:     0 | Ort.Bekleme:    0.23 ms | Bloke:     3.75 ms
+  - C1   (Tüketici                   ) | Üretim:     0 | Tüketim:    64 | Ort.Bekleme:    0.56 ms | Bloke:    27.58 ms
+  - C2   (Tüketici                   ) | Üretim:     0 | Tüketim:    64 | Ort.Bekleme:    0.73 ms | Bloke:    40.30 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 128 öğe
+  Toplam Tüketilen İşlem Sayısı : 128 öğe
+  Verim (Throughput)            : 127.11 öğe/sn
+  Ortalama Bekleme Süresi       : 0.433 ms
+  Toplam Bloke Olma Süresi      : 73.74 ms
+  Tespit Edilen Kilitlenme      : 0 (0.00/dk)
+======================================================================
+
+--- [BÖLÜM 2: Deney 3 Canlı Zıt Sırada Kilit Alma ve Deadlock Tespiti] ---
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney3_kilitlenme.txt
+  Çalışma Süresi (t)   : 1 saniye
+  Çalışma Modu         : YAPAY KİLİTLENME MODU (Zıt Sırada Kilit Edinme Aktif)
+  Aktif Tamponlar      : A[5] B[5] 
+  Toplam İş Parçacığı  : 9 (4 Üretici, 1 Salt Tüketici, 4 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - P3   : Üretici                     | P3   -> B         | 10 ms
+  - P4   : Üretici                     | P4   -> B         | 10 ms
+  - C1   : Zincirleme Tüketici-Üretici | A -> C1   -> B    | 10 ms
+  - C2   : Zincirleme Tüketici-Üretici | B -> C2   -> A    | 10 ms
+  - C3   : Zincirleme Tüketici-Üretici | A -> C3   -> B    | 10 ms
+  - C4   : Zincirleme Tüketici-Üretici | B -> C4   -> A    | 10 ms
+  - C5   : Tüketici                    | A -> C5           | 10 ms
+======================================================================
+[     8.854 ms] [SISTEM  ] BILGI          Simülasyon başlatılıyor (9 iş parçacığı, süre: 1 sn)...
+[    10.798 ms] [P1      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: A, Aralık: 10 ms).
+[    10.829 ms] [P2      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: A, Aralık: 10 ms).
+[    10.862 ms] [P3      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: B, Aralık: 10 ms).
+[    10.909 ms] [P4      ] BILGI          Üretici iş parçacığı başlatıldı (Hedef Tampon: B, Aralık: 10 ms).
+[    10.953 ms] [C1      ] BILGI          Zincirleme tüketici başlatıldı (A -> C1 -> B, Süre: 10 ms, Zıt Kilit Sırası).
+[    10.966 ms] [C1      ] SENKRON        İş parçacığı C1, A_kilit kilidini aldı.
+[    10.985 ms] [C2      ] BILGI          Zincirleme tüketici başlatıldı (B -> C2 -> A, Süre: 10 ms, Zıt Kilit Sırası).
+[    10.998 ms] [C2      ] SENKRON        İş parçacığı C2, B_kilit kilidini aldı.
+[    11.040 ms] [C3      ] BILGI          Zincirleme tüketici başlatıldı (A -> C3 -> B, Süre: 10 ms, Zıt Kilit Sırası).
+[    11.055 ms] [C3      ] SENKRON        İş parçacığı C3, A_kilit kilidini aldı.
+[    11.096 ms] [C4      ] BILGI          Zincirleme tüketici başlatıldı (B -> C4 -> A, Süre: 10 ms, Zıt Kilit Sırası).
+[    11.110 ms] [C4      ] SENKRON        İş parçacığı C4, B_kilit kilidini aldı.
+[    11.139 ms] [C5      ] BILGI          Tüketici iş parçacığı başlatıldı (Kaynak Tampon: A, Süre: 10 ms).
+[    11.154 ms] [C5      ] SENKRON        İş parçacığı C5, A_kilit kilidini aldı.
+[    11.161 ms] [C5      ] SENKRON        A tamponu BOŞ (0/5); iş parçacığı C5 veri üretilmesini bekliyor.
+[    33.171 ms] [P4      ] SENKRON        İş parçacığı P4, B_kilit kilidini aldı.
+[    33.181 ms] [P4      ] URETIM         B tamponuna veri eklendi -> Öğe: 1 (Doluluk: 1/5)
+[    33.223 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini aldı.
+[    33.241 ms] [P4      ] SENKRON        İş parçacığı P4, B_kilit kilidini bıraktı.
+[    33.262 ms] [P2      ] URETIM         A tamponuna veri eklendi -> Öğe: 3 (Doluluk: 1/5)
+[    33.483 ms] [P2      ] SENKRON        İş parçacığı P2, A_kilit kilidini bıraktı.
+[    33.496 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini aldı.
+[    33.505 ms] [P1      ] URETIM         A tamponuna veri eklendi -> Öğe: 4 (Doluluk: 2/5)
+[    33.527 ms] [P1      ] SENKRON        İş parçacığı P1, A_kilit kilidini bıraktı.
+[   436.079 ms] [IZLEYICI] DEADLOCK       #1 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[   436.105 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_bos) C2(A_kilit) C3(B_kilit) C4(B_bos) C5(A_bos) 
+[  1011.035 ms] [SISTEM  ] BILGI          Yapılandırılan çalışma süresi (1 sn) tamamlandı; iş parçacıkları sonlandırılıyor...
+[  1039.784 ms] [P3      ] BILGI          Üretici iş parçacığı sonlandı (Toplam üretilen öğe: 0).
+[  1068.117 ms] [P2      ] BILGI          Üretici iş parçacığı sonlandı (Toplam üretilen öğe: 1).
+[  1068.172 ms] [P4      ] BILGI          Üretici iş parçacığı sonlandı (Toplam üretilen öğe: 1).
+[  1068.194 ms] [P1      ] BILGI          Üretici iş parçacığı sonlandı (Toplam üretilen öğe: 1).
+[  1068.246 ms] [C2      ] SENKRON        İş parçacığı C2, B_kilit kilidini bıraktı.
+[  1068.263 ms] [C2      ] BILGI          Zincirleme tüketici sonlandı (Tüketilen: 0, Aktarılan: 0).
+[  1068.297 ms] [C5      ] SENKRON        İş parçacığı C5, A_kilit kilidini bıraktı.
+[  1068.322 ms] [C5      ] BILGI          Tüketici iş parçacığı sonlandı (Toplam tüketilen öğe: 0).
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 1.002 saniye
+  Log Dosyası                   : proje.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite:  5] | Eklenen:      2 | Silinen:      0 | Kalan:  2/ 5
+  - Tampon B [Kapasite:  5] | Eklenen:      1 | Silinen:      0 | Kalan:  1/ 5
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme:  509.94 ms | Bloke:  1019.64 ms
+  - P2   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme:  509.80 ms | Bloke:  1019.56 ms
+  - P3   (Üretici                    ) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1006.59 ms | Bloke:  1006.59 ms
+  - P4   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme:  509.80 ms | Bloke:  1019.58 ms
+  - C1   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1057.47 ms | Bloke:  1057.47 ms
+  - C2   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1057.27 ms | Bloke:  1057.27 ms
+  - C3   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1057.42 ms | Bloke:  1057.42 ms
+  - C4   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1057.25 ms | Bloke:  1057.25 ms
+  - C5   (Tüketici                   ) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 1057.17 ms | Bloke:  1057.17 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 3 öğe
+  Toplam Tüketilen İşlem Sayısı : 0 öğe
+  Verim (Throughput)            : 0.00 öğe/sn
+  Ortalama Bekleme Süresi       : 779.355 ms
+  Toplam Bloke Olma Süresi      : 9351.95 ms
+  Tespit Edilen Kilitlenme      : 1 (59.88/dk)
+======================================================================
