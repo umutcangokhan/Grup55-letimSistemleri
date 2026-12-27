@@ -1,5 +1,8 @@
 # Grup 55 - İşletim Sistemleri Dönem Projesi
 
+**GitHub Repo:**
+https://github.com/umutcangokhan/Grup55-letimSistemleri
+
 Sakarya Üniversitesi Bilgisayar Mühendisliği Bölümü **2026-2027 Güz** dönemi İşletim Sistemleri dersi kapsamında geliştirilen; çoklu iş parçacığı , bounded buffer senkronizasyonu ve deadlock tespiti uygulamasıdır.
 
 ## Grup Üyeleri
