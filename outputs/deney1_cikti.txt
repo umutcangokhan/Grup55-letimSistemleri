@@ -1,0 +1,45 @@
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney1_dusuk_yuk.txt
+  Çalışma Süresi (t)   : 60 saniye
+  Çalışma Modu         : GÜVENLİ SENKRONİZASYON MODU (Mutex + Semafor)
+  Aktif Tamponlar      : A[6] 
+  Toplam İş Parçacığı  : 4 (2 Üretici, 2 Salt Tüketici, 0 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - C1   : Tüketici                    | A -> C1           | 10 ms
+  - C2   : Tüketici                    | A -> C2           | 10 ms
+======================================================================
+
+--- Kilitlenme Analizi ve Kaynak Çekişmesi Raporu ---
+[ 60726.504 ms] [OZET    ] KILITLENME     toplam 0, siklik 0.00/dakika
+[ 60726.513 ms] [OZET    ] BLOKE_SURE     P1   toplam 123.9 ms, 882 bekleme, ort 0.14 ms
+[ 60726.517 ms] [OZET    ] BLOKE_SURE     P2   toplam 136.6 ms, 863 bekleme, ort 0.16 ms
+[ 60726.521 ms] [OZET    ] BLOKE_SURE     C1   toplam 99.7 ms, 719 bekleme, ort 0.14 ms
+[ 60726.525 ms] [OZET    ] BLOKE_SURE     C2   toplam 94.3 ms, 721 bekleme, ort 0.13 ms
+[ 60726.529 ms] [OZET    ] CEKISME        A_kilit: 2583
+
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 60.584 saniye
+  Log Dosyası                   : logs/deney1.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite:  6] | Eklenen:   7441 | Silinen:   7437 | Kalan:  4/ 6
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:  3721 | Tüketim:     0 | Ort.Bekleme:    0.05 ms | Bloke:    70.31 ms
+  - P2   (Üretici                    ) | Üretim:  3720 | Tüketim:     0 | Ort.Bekleme:    0.05 ms | Bloke:    77.68 ms
+  - C1   (Tüketici                   ) | Üretim:     0 | Tüketim:  3716 | Ort.Bekleme:    0.04 ms | Bloke:    40.22 ms
+  - C2   (Tüketici                   ) | Üretim:     0 | Tüketim:  3721 | Ort.Bekleme:    0.04 ms | Bloke:    32.72 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 7441 öğe
+  Toplam Tüketilen İşlem Sayısı : 7437 öğe
+  Verim (Throughput)            : 122.76 öğe/sn
+  Ortalama Bekleme Süresi       : 0.045 ms
+  Toplam Bloke Olma Süresi      : 220.94 ms
+  Tespit Edilen Kilitlenme      : 0 (0.00/dk)
+======================================================================

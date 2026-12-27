@@ -1,0 +1,64 @@
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney3_kilitlenme.txt
+  Çalışma Süresi (t)   : 60 saniye
+  Çalışma Modu         : YAPAY KİLİTLENME MODU (Zıt Sırada Kilit Edinme Aktif)
+  Aktif Tamponlar      : A[5] B[5] 
+  Toplam İş Parçacığı  : 9 (4 Üretici, 1 Salt Tüketici, 4 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - P3   : Üretici                     | P3   -> B         | 10 ms
+  - P4   : Üretici                     | P4   -> B         | 10 ms
+  - C1   : Zincirleme Tüketici-Üretici | A -> C1   -> B    | 10 ms
+  - C2   : Zincirleme Tüketici-Üretici | B -> C2   -> A    | 10 ms
+  - C3   : Zincirleme Tüketici-Üretici | A -> C3   -> B    | 10 ms
+  - C4   : Zincirleme Tüketici-Üretici | B -> C4   -> A    | 10 ms
+  - C5   : Tüketici                    | A -> C5           | 10 ms
+======================================================================
+[   411.385 ms] [IZLEYICI] DEADLOCK       #1 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[   411.603 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_bos) C3(A_bos) C4(A_kilit) C5(A_bos) 
+
+--- Kilitlenme Analizi ve Kaynak Çekişmesi Raporu ---
+[ 60651.747 ms] [OZET    ] KILITLENME     toplam 1, siklik 0.99/dakika
+[ 60651.757 ms] [OZET    ] BLOKE_SURE     P1   toplam 60581.9 ms, 1 bekleme, ort 60581.88 ms
+[ 60651.766 ms] [OZET    ] BLOKE_SURE     P2   toplam 60581.7 ms, 1 bekleme, ort 60581.73 ms
+[ 60651.774 ms] [OZET    ] BLOKE_SURE     P3   toplam 60581.8 ms, 1 bekleme, ort 60581.82 ms
+[ 60651.783 ms] [OZET    ] BLOKE_SURE     P4   toplam 60581.8 ms, 1 bekleme, ort 60581.80 ms
+[ 60651.791 ms] [OZET    ] BLOKE_SURE     C1   toplam 60593.3 ms, 2 bekleme, ort 30296.63 ms
+[ 60651.799 ms] [OZET    ] BLOKE_SURE     C2   toplam 60608.6 ms, 1 bekleme, ort 60608.64 ms
+[ 60651.808 ms] [OZET    ] BLOKE_SURE     C3   toplam 60608.8 ms, 1 bekleme, ort 60608.81 ms
+[ 60651.816 ms] [OZET    ] BLOKE_SURE     C4   toplam 60593.1 ms, 2 bekleme, ort 30296.53 ms
+[ 60651.823 ms] [OZET    ] BLOKE_SURE     C5   toplam 60608.7 ms, 1 bekleme, ort 60608.66 ms
+[ 60651.830 ms] [OZET    ] CEKISME        A_kilit: 3
+[ 60651.835 ms] [OZET    ] CEKISME        B_kilit: 3
+
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 60.556 saniye
+  Log Dosyası                   : logs/deney3.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite:  5] | Eklenen:      2 | Silinen:      0 | Kalan:  2/ 5
+  - Tampon B [Kapasite:  5] | Eklenen:      2 | Silinen:      0 | Kalan:  2/ 5
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme: 30290.94 ms | Bloke: 60581.88 ms
+  - P2   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme: 30290.87 ms | Bloke: 60581.73 ms
+  - P3   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme: 30290.91 ms | Bloke: 60581.82 ms
+  - P4   (Üretici                    ) | Üretim:     1 | Tüketim:     0 | Ort.Bekleme: 30290.91 ms | Bloke: 60581.80 ms
+  - C1   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 60608.91 ms | Bloke: 60608.91 ms
+  - C2   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 60608.66 ms | Bloke: 60608.66 ms
+  - C3   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 60608.83 ms | Bloke: 60608.83 ms
+  - C4   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 60608.72 ms | Bloke: 60608.72 ms
+  - C5   (Tüketici                   ) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme: 60608.68 ms | Bloke: 60608.68 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 4 öğe
+  Toplam Tüketilen İşlem Sayısı : 0 öğe
+  Verim (Throughput)            : 0.00 öğe/sn
+  Ortalama Bekleme Süresi       : 41951.620 ms
+  Toplam Bloke Olma Süresi      : 545371.03 ms
+  Tespit Edilen Kilitlenme      : 1 (0.99/dk)
+======================================================================

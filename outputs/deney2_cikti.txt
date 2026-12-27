@@ -1,0 +1,93 @@
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney2_yuksek_yuk.txt
+  Çalışma Süresi (t)   : 60 saniye
+  Çalışma Modu         : GÜVENLİ SENKRONİZASYON MODU (Mutex + Semafor)
+  Aktif Tamponlar      : A[20] 
+  Toplam İş Parçacığı  : 20 (10 Üretici, 10 Salt Tüketici, 0 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - P3   : Üretici                     | P3   -> A         | 10 ms
+  - P4   : Üretici                     | P4   -> A         | 10 ms
+  - P5   : Üretici                     | P5   -> A         | 10 ms
+  - P6   : Üretici                     | P6   -> A         | 10 ms
+  - P7   : Üretici                     | P7   -> A         | 10 ms
+  - P8   : Üretici                     | P8   -> A         | 10 ms
+  - P9   : Üretici                     | P9   -> A         | 10 ms
+  - P10  : Üretici                     | P10  -> A         | 10 ms
+  - C1   : Tüketici                    | A -> C1           | 10 ms
+  - C2   : Tüketici                    | A -> C2           | 10 ms
+  - C3   : Tüketici                    | A -> C3           | 10 ms
+  - C4   : Tüketici                    | A -> C4           | 10 ms
+  - C5   : Tüketici                    | A -> C5           | 10 ms
+  - C6   : Tüketici                    | A -> C6           | 10 ms
+  - C7   : Tüketici                    | A -> C7           | 10 ms
+  - C8   : Tüketici                    | A -> C8           | 10 ms
+  - C9   : Tüketici                    | A -> C9           | 10 ms
+  - C10  : Tüketici                    | A -> C10          | 10 ms
+======================================================================
+
+--- Kilitlenme Analizi ve Kaynak Çekişmesi Raporu ---
+[ 60873.219 ms] [OZET    ] KILITLENME     toplam 0, siklik 0.00/dakika
+[ 60873.227 ms] [OZET    ] BLOKE_SURE     P1   toplam 399.8 ms, 1062 bekleme, ort 0.38 ms
+[ 60873.231 ms] [OZET    ] BLOKE_SURE     P2   toplam 353.5 ms, 1050 bekleme, ort 0.34 ms
+[ 60873.235 ms] [OZET    ] BLOKE_SURE     P3   toplam 352.8 ms, 1057 bekleme, ort 0.33 ms
+[ 60873.239 ms] [OZET    ] BLOKE_SURE     P4   toplam 394.8 ms, 1063 bekleme, ort 0.37 ms
+[ 60873.243 ms] [OZET    ] BLOKE_SURE     P5   toplam 354.2 ms, 1077 bekleme, ort 0.33 ms
+[ 60873.247 ms] [OZET    ] BLOKE_SURE     P6   toplam 419.2 ms, 1038 bekleme, ort 0.40 ms
+[ 60873.251 ms] [OZET    ] BLOKE_SURE     P7   toplam 405.9 ms, 1062 bekleme, ort 0.38 ms
+[ 60873.255 ms] [OZET    ] BLOKE_SURE     P8   toplam 401.9 ms, 1059 bekleme, ort 0.38 ms
+[ 60873.258 ms] [OZET    ] BLOKE_SURE     P9   toplam 399.3 ms, 1083 bekleme, ort 0.37 ms
+[ 60873.262 ms] [OZET    ] BLOKE_SURE     P10  toplam 369.1 ms, 1079 bekleme, ort 0.34 ms
+[ 60873.266 ms] [OZET    ] BLOKE_SURE     C1   toplam 424.5 ms, 1132 bekleme, ort 0.37 ms
+[ 60873.270 ms] [OZET    ] BLOKE_SURE     C2   toplam 399.0 ms, 1165 bekleme, ort 0.34 ms
+[ 60873.273 ms] [OZET    ] BLOKE_SURE     C3   toplam 460.3 ms, 1152 bekleme, ort 0.40 ms
+[ 60873.277 ms] [OZET    ] BLOKE_SURE     C4   toplam 449.2 ms, 1184 bekleme, ort 0.38 ms
+[ 60873.281 ms] [OZET    ] BLOKE_SURE     C5   toplam 431.3 ms, 1148 bekleme, ort 0.38 ms
+[ 60873.285 ms] [OZET    ] BLOKE_SURE     C6   toplam 386.9 ms, 1101 bekleme, ort 0.35 ms
+[ 60873.288 ms] [OZET    ] BLOKE_SURE     C7   toplam 425.2 ms, 1133 bekleme, ort 0.38 ms
+[ 60873.292 ms] [OZET    ] BLOKE_SURE     C8   toplam 431.9 ms, 1137 bekleme, ort 0.38 ms
+[ 60873.296 ms] [OZET    ] BLOKE_SURE     C9   toplam 428.2 ms, 1170 bekleme, ort 0.37 ms
+[ 60873.300 ms] [OZET    ] BLOKE_SURE     C10  toplam 446.1 ms, 1183 bekleme, ort 0.38 ms
+[ 60873.303 ms] [OZET    ] CEKISME        A_kilit: 20449
+
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 60.716 saniye
+  Log Dosyası                   : logs/deney2.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite: 20] | Eklenen:  37151 | Silinen:  37137 | Kalan: 14/20
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:  3715 | Tüketim:     0 | Ort.Bekleme:    0.11 ms | Bloke:   208.33 ms
+  - P2   (Üretici                    ) | Üretim:  3713 | Tüketim:     0 | Ort.Bekleme:    0.10 ms | Bloke:   162.52 ms
+  - P3   (Üretici                    ) | Üretim:  3720 | Tüketim:     0 | Ort.Bekleme:    0.10 ms | Bloke:   149.39 ms
+  - P4   (Üretici                    ) | Üretim:  3715 | Tüketim:     0 | Ort.Bekleme:    0.12 ms | Bloke:   200.58 ms
+  - P5   (Üretici                    ) | Üretim:  3713 | Tüketim:     0 | Ort.Bekleme:    0.10 ms | Bloke:   154.22 ms
+  - P6   (Üretici                    ) | Üretim:  3712 | Tüketim:     0 | Ort.Bekleme:    0.12 ms | Bloke:   226.94 ms
+  - P7   (Üretici                    ) | Üretim:  3710 | Tüketim:     0 | Ort.Bekleme:    0.12 ms | Bloke:   218.03 ms
+  - P8   (Üretici                    ) | Üretim:  3715 | Tüketim:     0 | Ort.Bekleme:    0.12 ms | Bloke:   205.08 ms
+  - P9   (Üretici                    ) | Üretim:  3720 | Tüketim:     0 | Ort.Bekleme:    0.12 ms | Bloke:   214.75 ms
+  - P10  (Üretici                    ) | Üretim:  3718 | Tüketim:     0 | Ort.Bekleme:    0.11 ms | Bloke:   175.23 ms
+  - C1   (Tüketici                   ) | Üretim:     0 | Tüketim:  3714 | Ort.Bekleme:    0.12 ms | Bloke:   240.04 ms
+  - C2   (Tüketici                   ) | Üretim:     0 | Tüketim:  3713 | Ort.Bekleme:    0.12 ms | Bloke:   221.16 ms
+  - C3   (Tüketici                   ) | Üretim:     0 | Tüketim:  3710 | Ort.Bekleme:    0.13 ms | Bloke:   282.03 ms
+  - C4   (Tüketici                   ) | Üretim:     0 | Tüketim:  3715 | Ort.Bekleme:    0.13 ms | Bloke:   265.12 ms
+  - C5   (Tüketici                   ) | Üretim:     0 | Tüketim:  3708 | Ort.Bekleme:    0.12 ms | Bloke:   254.08 ms
+  - C6   (Tüketici                   ) | Üretim:     0 | Tüketim:  3719 | Ort.Bekleme:    0.11 ms | Bloke:   217.86 ms
+  - C7   (Tüketici                   ) | Üretim:     0 | Tüketim:  3711 | Ort.Bekleme:    0.12 ms | Bloke:   245.15 ms
+  - C8   (Tüketici                   ) | Üretim:     0 | Tüketim:  3712 | Ort.Bekleme:    0.12 ms | Bloke:   242.45 ms
+  - C9   (Tüketici                   ) | Üretim:     0 | Tüketim:  3718 | Ort.Bekleme:    0.12 ms | Bloke:   249.00 ms
+  - C10  (Tüketici                   ) | Üretim:     0 | Tüketim:  3717 | Ort.Bekleme:    0.13 ms | Bloke:   257.96 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 37151 öğe
+  Toplam Tüketilen İşlem Sayısı : 37137 öğe
+  Verim (Throughput)            : 611.65 öğe/sn
+  Ortalama Bekleme Süresi       : 0.118 ms
+  Toplam Bloke Olma Süresi      : 4389.94 ms
+  Tespit Edilen Kilitlenme      : 0 (0.00/dk)
+======================================================================

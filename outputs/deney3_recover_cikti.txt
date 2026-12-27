@@ -1,0 +1,498 @@
+======================================================================
+  GRUP 55 - ÇOKLU İŞ PARÇACIKLI ÜRETİCİ-TÜKETİCİ SİSTEMİ
+======================================================================
+  Yapılandırma Dosyası : configs/deney3_kilitlenme.txt
+  Çalışma Süresi (t)   : 60 saniye
+  Çalışma Modu         : YAPAY KİLİTLENME MODU (Zıt Sırada Kilit Edinme Aktif)
+  Aktif Tamponlar      : A[5] B[5] 
+  Toplam İş Parçacığı  : 9 (4 Üretici, 1 Salt Tüketici, 4 Zincirleme)
+----------------------------------------------------------------------
+  - P1   : Üretici                     | P1   -> A         | 10 ms
+  - P2   : Üretici                     | P2   -> A         | 10 ms
+  - P3   : Üretici                     | P3   -> B         | 10 ms
+  - P4   : Üretici                     | P4   -> B         | 10 ms
+  - C1   : Zincirleme Tüketici-Üretici | A -> C1   -> B    | 10 ms
+  - C2   : Zincirleme Tüketici-Üretici | B -> C2   -> A    | 10 ms
+  - C3   : Zincirleme Tüketici-Üretici | A -> C3   -> B    | 10 ms
+  - C4   : Zincirleme Tüketici-Üretici | B -> C4   -> A    | 10 ms
+  - C5   : Tüketici                    | A -> C5           | 10 ms
+======================================================================
+[   465.887 ms] [IZLEYICI] DEADLOCK       #1 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[   466.072 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(A_kilit) C3(A_bos) C4(B_bos) C5(A_bos) 
+[   466.082 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[   907.421 ms] [IZLEYICI] DEADLOCK       #2 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[   907.435 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_bos) C5(A_bos) 
+[   907.445 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[  1325.601 ms] [IZLEYICI] DEADLOCK       #3 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[  1325.611 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_bos) 
+[  1325.616 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  1732.251 ms] [IZLEYICI] DEADLOCK       #4 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[  1732.262 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  1732.267 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[  2142.057 ms] [IZLEYICI] DEADLOCK       #5 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[  2142.069 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[  2142.074 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  2563.500 ms] [IZLEYICI] DEADLOCK       #6 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[  2563.510 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  2563.516 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[  2968.426 ms] [IZLEYICI] DEADLOCK       #7 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[  2968.437 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  2968.442 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[  3374.193 ms] [IZLEYICI] DEADLOCK       #8 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[  3374.204 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  3374.209 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[  3779.728 ms] [IZLEYICI] DEADLOCK       #9 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[  3779.738 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  3779.744 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[  4200.489 ms] [IZLEYICI] DEADLOCK       #10 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[  4200.499 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[  4200.505 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  4607.489 ms] [IZLEYICI] DEADLOCK       #11 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[  4607.529 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  4607.535 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[  5014.565 ms] [IZLEYICI] DEADLOCK       #12 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[  5014.584 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  5014.594 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[  5418.734 ms] [IZLEYICI] DEADLOCK       #13 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[  5418.745 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[  5418.827 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  5825.213 ms] [IZLEYICI] DEADLOCK       #14 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[  5825.223 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  5825.228 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[  6274.660 ms] [IZLEYICI] DEADLOCK       #15 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[  6274.676 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[  6274.715 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  6684.818 ms] [IZLEYICI] DEADLOCK       #16 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[  6684.828 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  6684.834 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[  7126.306 ms] [IZLEYICI] DEADLOCK       #17 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[  7126.321 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  7126.331 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[  7539.674 ms] [IZLEYICI] DEADLOCK       #18 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[  7539.685 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[  7539.690 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[  7955.940 ms] [IZLEYICI] DEADLOCK       #19 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[  7955.949 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[  7955.954 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  8386.458 ms] [IZLEYICI] DEADLOCK       #20 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[  8386.474 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  8386.484 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[  8815.498 ms] [IZLEYICI] DEADLOCK       #21 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[  8815.508 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[  8815.513 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[  9222.151 ms] [IZLEYICI] DEADLOCK       #22 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[  9222.161 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[  9222.166 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[  9628.459 ms] [IZLEYICI] DEADLOCK       #23 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[  9628.469 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[  9628.474 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 10041.809 ms] [IZLEYICI] DEADLOCK       #24 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 10041.819 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 10041.825 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 10458.351 ms] [IZLEYICI] DEADLOCK       #25 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 10458.362 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 10458.367 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 10864.667 ms] [IZLEYICI] DEADLOCK       #26 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 10864.716 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 10864.722 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 11273.737 ms] [IZLEYICI] DEADLOCK       #27 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 11273.747 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 11273.753 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 11679.120 ms] [IZLEYICI] DEADLOCK       #28 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 11679.137 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 11679.147 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 12155.816 ms] [IZLEYICI] DEADLOCK       #29 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 12155.831 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 12155.842 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 12560.714 ms] [IZLEYICI] DEADLOCK       #30 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 12560.729 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 12560.739 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 12964.226 ms] [IZLEYICI] DEADLOCK       #31 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 12964.237 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 12964.273 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 13370.019 ms] [IZLEYICI] DEADLOCK       #32 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 13370.030 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 13370.036 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 13775.297 ms] [IZLEYICI] DEADLOCK       #33 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 13775.307 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 13775.312 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 14181.179 ms] [IZLEYICI] DEADLOCK       #34 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 14181.190 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 14181.195 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 14587.996 ms] [IZLEYICI] DEADLOCK       #35 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 14588.007 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 14588.012 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 14993.172 ms] [IZLEYICI] DEADLOCK       #36 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 14993.183 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 14993.188 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 15400.048 ms] [IZLEYICI] DEADLOCK       #37 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 15400.059 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 15400.065 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 15807.793 ms] [IZLEYICI] DEADLOCK       #38 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 15807.803 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 15807.840 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 16212.333 ms] [IZLEYICI] DEADLOCK       #39 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 16212.345 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 16212.350 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 16619.586 ms] [IZLEYICI] DEADLOCK       #40 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 16619.598 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 16619.603 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 17022.692 ms] [IZLEYICI] DEADLOCK       #41 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 17022.703 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_kilit) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 17022.715 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 17426.930 ms] [IZLEYICI] DEADLOCK       #42 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 17426.941 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 17426.946 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 17844.456 ms] [IZLEYICI] DEADLOCK       #43 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 17844.466 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 17844.471 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 18266.645 ms] [IZLEYICI] DEADLOCK       #44 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 18266.656 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 18266.661 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 18672.889 ms] [IZLEYICI] DEADLOCK       #45 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 18672.900 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 18672.906 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 19094.303 ms] [IZLEYICI] DEADLOCK       #46 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 19094.314 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 19094.319 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 19513.590 ms] [IZLEYICI] DEADLOCK       #47 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 19513.600 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 19513.605 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 19918.338 ms] [IZLEYICI] DEADLOCK       #48 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 19918.354 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 19918.364 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 20325.764 ms] [IZLEYICI] DEADLOCK       #49 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 20325.774 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 20325.780 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 20732.747 ms] [IZLEYICI] DEADLOCK       #50 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 20732.758 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 20732.763 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 21140.549 ms] [IZLEYICI] DEADLOCK       #51 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 21140.638 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 21140.644 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 21546.038 ms] [IZLEYICI] DEADLOCK       #52 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 21546.048 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 21546.054 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 21952.532 ms] [IZLEYICI] DEADLOCK       #53 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 21952.543 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 21952.548 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 22358.125 ms] [IZLEYICI] DEADLOCK       #54 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 22358.135 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 22358.140 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 22762.155 ms] [IZLEYICI] DEADLOCK       #55 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 22762.200 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 22762.205 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 23165.566 ms] [IZLEYICI] DEADLOCK       #56 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 23165.577 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 23165.582 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 23572.641 ms] [IZLEYICI] DEADLOCK       #57 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 23572.651 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 23572.657 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 23982.252 ms] [IZLEYICI] DEADLOCK       #58 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 23982.268 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 23982.278 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 24391.164 ms] [IZLEYICI] DEADLOCK       #59 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 24391.174 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 24391.180 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 24811.290 ms] [IZLEYICI] DEADLOCK       #60 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 24811.301 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 24811.306 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 25220.281 ms] [IZLEYICI] DEADLOCK       #61 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 25220.293 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 25220.299 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 25627.617 ms] [IZLEYICI] DEADLOCK       #62 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 25627.626 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_kilit) P4(B_kilit) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 25627.632 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 26039.414 ms] [IZLEYICI] DEADLOCK       #63 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 26039.424 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 26039.500 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 26457.280 ms] [IZLEYICI] DEADLOCK       #64 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 26457.290 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 26457.296 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 26877.076 ms] [IZLEYICI] DEADLOCK       #65 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 26877.086 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_kilit) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 26877.091 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 27296.237 ms] [IZLEYICI] DEADLOCK       #66 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 27296.255 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_kilit) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 27296.265 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 27701.884 ms] [IZLEYICI] DEADLOCK       #67 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 27701.894 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 27701.900 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 28110.845 ms] [IZLEYICI] DEADLOCK       #68 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 28110.855 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 28110.861 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 28516.444 ms] [IZLEYICI] DEADLOCK       #69 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 28516.454 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 28516.492 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 28926.361 ms] [IZLEYICI] DEADLOCK       #70 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 28926.438 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 28926.443 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 29329.586 ms] [IZLEYICI] DEADLOCK       #71 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 29329.607 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 29329.617 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 29736.836 ms] [IZLEYICI] DEADLOCK       #72 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 29736.846 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 29736.852 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 30146.307 ms] [IZLEYICI] DEADLOCK       #73 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 30146.320 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 30146.326 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 30561.587 ms] [IZLEYICI] DEADLOCK       #74 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 30561.598 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 30561.603 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 30967.196 ms] [IZLEYICI] DEADLOCK       #75 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 30967.325 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 30967.330 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 31371.304 ms] [IZLEYICI] DEADLOCK       #76 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 31371.315 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 31371.390 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 31776.962 ms] [IZLEYICI] DEADLOCK       #77 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 31776.974 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 31776.980 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 32183.516 ms] [IZLEYICI] DEADLOCK       #78 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 32183.526 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_kilit) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 32183.531 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 32591.450 ms] [IZLEYICI] DEADLOCK       #79 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 32591.461 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 32591.466 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 33032.011 ms] [IZLEYICI] DEADLOCK       #80 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 33032.027 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 33032.038 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 33597.739 ms] [IZLEYICI] DEADLOCK       #81 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 33597.750 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 33597.755 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 34003.122 ms] [IZLEYICI] DEADLOCK       #82 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 34003.132 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 34003.137 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 34413.984 ms] [IZLEYICI] DEADLOCK       #83 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 34413.995 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 34414.000 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 34820.555 ms] [IZLEYICI] DEADLOCK       #84 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 34820.639 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 34820.645 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 35229.679 ms] [IZLEYICI] DEADLOCK       #85 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 35229.691 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 35229.696 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 35648.115 ms] [IZLEYICI] DEADLOCK       #86 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 35648.131 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 35648.141 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 36054.569 ms] [IZLEYICI] DEADLOCK       #87 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 36054.579 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 36054.584 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 36525.107 ms] [IZLEYICI] DEADLOCK       #88 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 36525.122 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 36525.131 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 36932.474 ms] [IZLEYICI] DEADLOCK       #89 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 36932.485 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 36932.524 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 37340.590 ms] [IZLEYICI] DEADLOCK       #90 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 37340.601 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 37340.606 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 37753.165 ms] [IZLEYICI] DEADLOCK       #91 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 37753.183 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 37753.193 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 38168.513 ms] [IZLEYICI] DEADLOCK       #92 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 38168.524 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 38168.530 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 38574.425 ms] [IZLEYICI] DEADLOCK       #93 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 38574.649 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 38574.655 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 38982.506 ms] [IZLEYICI] DEADLOCK       #94 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 38982.516 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 38982.521 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 39408.596 ms] [IZLEYICI] DEADLOCK       #95 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 39408.607 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 39408.613 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 39814.516 ms] [IZLEYICI] DEADLOCK       #96 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 39814.533 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 39814.544 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 40222.481 ms] [IZLEYICI] DEADLOCK       #97 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 40222.492 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 40222.497 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 40629.364 ms] [IZLEYICI] DEADLOCK       #98 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 40629.374 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 40629.379 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 41035.684 ms] [IZLEYICI] DEADLOCK       #99 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 41035.694 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 41035.699 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 41444.264 ms] [IZLEYICI] DEADLOCK       #100 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 41444.274 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 41444.279 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 41849.442 ms] [IZLEYICI] DEADLOCK       #101 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 41849.490 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 41849.506 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 42253.519 ms] [IZLEYICI] DEADLOCK       #102 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 42253.531 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 42253.537 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 42659.699 ms] [IZLEYICI] DEADLOCK       #103 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 42659.710 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 42659.716 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 43065.433 ms] [IZLEYICI] DEADLOCK       #104 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 43065.444 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 43065.449 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 43470.615 ms] [IZLEYICI] DEADLOCK       #105 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 43470.625 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 43470.635 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 43883.456 ms] [IZLEYICI] DEADLOCK       #106 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 43883.467 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 43883.510 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 44298.923 ms] [IZLEYICI] DEADLOCK       #107 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 44298.935 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 44298.941 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 44704.528 ms] [IZLEYICI] DEADLOCK       #108 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 44704.544 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 44704.554 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 45111.247 ms] [IZLEYICI] DEADLOCK       #109 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 45111.257 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 45111.262 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 45522.146 ms] [IZLEYICI] DEADLOCK       #110 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 45522.157 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 45522.162 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 45927.828 ms] [IZLEYICI] DEADLOCK       #111 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 45927.838 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 45927.843 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 46334.760 ms] [IZLEYICI] DEADLOCK       #112 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 46334.770 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 46334.775 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 46737.628 ms] [IZLEYICI] DEADLOCK       #113 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 46737.639 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 46737.645 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 47142.476 ms] [IZLEYICI] DEADLOCK       #114 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 47142.487 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 47142.492 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 47562.345 ms] [IZLEYICI] DEADLOCK       #115 dongusel bekleme: C3 -(B_kilit)-> C4 -(A_kilit)-> C3
+[ 47562.401 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 47562.407 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 47968.059 ms] [IZLEYICI] DEADLOCK       #116 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 47968.069 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 47968.074 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 48373.764 ms] [IZLEYICI] DEADLOCK       #117 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 48373.775 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 48373.780 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 48781.501 ms] [IZLEYICI] DEADLOCK       #118 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 48781.511 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 48781.517 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 49190.070 ms] [IZLEYICI] DEADLOCK       #119 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 49190.080 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 49190.086 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 49595.263 ms] [IZLEYICI] DEADLOCK       #120 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 49595.273 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 49595.279 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 50002.721 ms] [IZLEYICI] DEADLOCK       #121 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 50002.732 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 50002.738 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 50412.130 ms] [IZLEYICI] DEADLOCK       #122 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 50412.150 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 50412.160 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 50868.534 ms] [IZLEYICI] DEADLOCK       #123 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 50868.575 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 50869.448 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 51414.276 ms] [IZLEYICI] DEADLOCK       #124 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 51414.287 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 51414.292 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 51824.083 ms] [IZLEYICI] DEADLOCK       #125 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 51824.094 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 51824.099 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 52227.344 ms] [IZLEYICI] DEADLOCK       #126 dongusel bekleme: C3 -(B_kilit)-> C2 -(A_kilit)-> C3
+[ 52227.358 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 52227.417 ms] [IZLEYICI] KURTARMA       kurban secildi: C3
+[ 52632.217 ms] [IZLEYICI] DEADLOCK       #127 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 52632.228 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_kilit) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 52632.233 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 53037.534 ms] [IZLEYICI] DEADLOCK       #128 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 53037.545 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 53037.550 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 53444.220 ms] [IZLEYICI] DEADLOCK       #129 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 53444.230 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 53444.235 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 53852.391 ms] [IZLEYICI] DEADLOCK       #130 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 53852.401 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 53852.407 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 54259.615 ms] [IZLEYICI] DEADLOCK       #131 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 54259.626 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 54259.631 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 54946.069 ms] [IZLEYICI] DEADLOCK       #132 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 54946.084 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 54946.093 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 55352.734 ms] [IZLEYICI] DEADLOCK       #133 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 55352.745 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 55352.750 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 55757.752 ms] [IZLEYICI] DEADLOCK       #134 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 55757.763 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 55757.769 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 56174.516 ms] [IZLEYICI] DEADLOCK       #135 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 56174.526 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 56174.531 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 56581.044 ms] [IZLEYICI] DEADLOCK       #136 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 56581.055 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 56581.060 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 56985.750 ms] [IZLEYICI] DEADLOCK       #137 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 56985.760 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 56985.765 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 57393.990 ms] [IZLEYICI] DEADLOCK       #138 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 57394.001 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_dolu) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 57394.006 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 57799.435 ms] [IZLEYICI] DEADLOCK       #139 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 57799.468 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 57799.474 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 58207.266 ms] [IZLEYICI] DEADLOCK       #140 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 58207.277 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 58207.282 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 58616.515 ms] [IZLEYICI] DEADLOCK       #141 dongusel bekleme: C2 -(A_kilit)-> C3 -(B_kilit)-> C2
+[ 58616.526 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(A_kilit) C3(B_kilit) C4(B_kilit) C5(A_kilit) 
+[ 58616.531 ms] [IZLEYICI] KURTARMA       kurban secildi: C2
+[ 59020.699 ms] [IZLEYICI] DEADLOCK       #142 dongusel bekleme: C1 -(B_kilit)-> C4 -(A_kilit)-> C1
+[ 59020.710 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(B_kilit) C3(A_kilit) C4(A_kilit) C5(A_kilit) 
+[ 59020.715 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 59427.276 ms] [IZLEYICI] DEADLOCK       #143 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 59427.287 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 59427.397 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+[ 59836.671 ms] [IZLEYICI] DEADLOCK       #144 dongusel bekleme: C1 -(B_kilit)-> C2 -(A_kilit)-> C1
+[ 59836.682 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(B_kilit) C2(A_kilit) C3(A_kilit) C4(B_kilit) C5(A_kilit) 
+[ 59836.687 ms] [IZLEYICI] KURTARMA       kurban secildi: C1
+[ 60241.595 ms] [IZLEYICI] DEADLOCK       #145 dongusel bekleme: C4 -(A_kilit)-> C3 -(B_kilit)-> C4
+[ 60241.606 ms] [IZLEYICI] BLOKE          ilerleyemeyenler: P1(A_dolu) P2(A_kilit) P3(B_dolu) P4(B_dolu) C1(A_kilit) C2(B_kilit) C3(B_kilit) C4(A_kilit) C5(A_kilit) 
+[ 60241.611 ms] [IZLEYICI] KURTARMA       kurban secildi: C4
+
+--- Kilitlenme Analizi ve Kaynak Çekişmesi Raporu ---
+[ 60678.923 ms] [OZET    ] KILITLENME     toplam 145, siklik 143.56/dakika
+[ 60678.929 ms] [OZET    ] BLOKE_SURE     P1   toplam 60179.3 ms, 53 bekleme, ort 1135.46 ms
+[ 60678.934 ms] [OZET    ] BLOKE_SURE     P2   toplam 60157.0 ms, 53 bekleme, ort 1135.04 ms
+[ 60678.938 ms] [OZET    ] BLOKE_SURE     P3   toplam 60522.8 ms, 10 bekleme, ort 6052.28 ms
+[ 60678.942 ms] [OZET    ] BLOKE_SURE     P4   toplam 60518.8 ms, 9 bekleme, ort 6724.31 ms
+[ 60678.946 ms] [OZET    ] BLOKE_SURE     C1   toplam 58495.3 ms, 127 bekleme, ort 460.59 ms
+[ 60678.950 ms] [OZET    ] BLOKE_SURE     C2   toplam 58803.9 ms, 95 bekleme, ort 618.99 ms
+[ 60678.954 ms] [OZET    ] BLOKE_SURE     C3   toplam 58051.0 ms, 127 bekleme, ort 457.09 ms
+[ 60678.959 ms] [OZET    ] BLOKE_SURE     C4   toplam 58730.6 ms, 92 bekleme, ort 638.38 ms
+[ 60678.963 ms] [OZET    ] BLOKE_SURE     C5   toplam 59670.9 ms, 60 bekleme, ort 994.52 ms
+[ 60678.966 ms] [OZET    ] CEKISME        A_kilit: 337
+[ 60678.968 ms] [OZET    ] CEKISME        B_kilit: 227
+
+======================================================================
+  ÇALIŞMA SONU SİSTEM VE PERFORMANS ÖZETİ
+======================================================================
+  Gerçekleşen Çalışma Süresi    : 60.600 saniye
+  Log Dosyası                   : logs/deney3_recover.log
+
+  [Paylaşılan Tampon Durumları]
+  - Tampon A [Kapasite:  5] | Eklenen:     65 | Silinen:     60 | Kalan:  5/ 5
+  - Tampon B [Kapasite:  5] | Eklenen:     13 | Silinen:      8 | Kalan:  5/ 5
+
+  [İş Parçacığı Yaşam Döngüsü Özeti]
+  - P1   (Üretici                    ) | Üretim:    28 | Tüketim:     0 | Ort.Bekleme: 2075.16 ms | Bloke: 60179.74 ms
+  - P2   (Üretici                    ) | Üretim:    29 | Tüketim:     0 | Ort.Bekleme: 2005.25 ms | Bloke: 60157.46 ms
+  - P3   (Üretici                    ) | Üretim:     6 | Tüketim:     0 | Ort.Bekleme: 8646.13 ms | Bloke: 60522.92 ms
+  - P4   (Üretici                    ) | Üretim:     6 | Tüketim:     0 | Ort.Bekleme: 8645.55 ms | Bloke: 60518.81 ms
+  - C1   (Zincirleme Tüketici-Üretici) | Üretim:     0 | Tüketim:     0 | Ort.Bekleme:  930.32 ms | Bloke: 59540.80 ms
+  - C2   (Zincirleme Tüketici-Üretici) | Üretim:     6 | Tüketim:     6 | Ort.Bekleme:  938.73 ms | Bloke: 46936.39 ms
+  - C3   (Zincirleme Tüketici-Üretici) | Üretim:     1 | Tüketim:     1 | Ort.Bekleme:  723.87 ms | Bloke: 46327.57 ms
+  - C4   (Zincirleme Tüketici-Üretici) | Üretim:     2 | Tüketim:     2 | Ort.Bekleme:  905.78 ms | Bloke: 42571.52 ms
+  - C5   (Tüketici                   ) | Üretim:     0 | Tüketim:    59 | Ort.Bekleme:  994.53 ms | Bloke: 59671.72 ms
+----------------------------------------------------------------------
+  Toplam Üretilen Veri (Kaynak) : 69 öğe
+  Zincirleme Aktarılan Veri     : 9 öğe
+  Toplam Tüketilen İşlem Sayısı : 68 öğe
+  Verim (Throughput)            : 1.12 öğe/sn
+  Ortalama Bekleme Süresi       : 1386.667 ms
+  Toplam Bloke Olma Süresi      : 496426.93 ms
+  Tespit Edilen Kilitlenme      : 145 (143.56/dk)
+======================================================================
