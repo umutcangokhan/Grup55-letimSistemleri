@@ -23,6 +23,7 @@ Sakarya Üniversitesi Bilgisayar Mühendisliği Bölümü **2026-2027 Güz** dö
 Grup55-letimSistemleri/
 ├── Makefile
 ├── README.md
+├── outputs/
 ├── configs/
 │	└── deney1_dusuk_yuk.txt - deney5_dongusel_bagimlilik.txt 	# 5 tane deneyin txt dosyalarının hepsi burda
 ├── docs/
@@ -34,6 +35,11 @@ Grup55-letimSistemleri/
     ├── deadlock.h
     ├── log.c						# loglama
     ├── log.h
+    ├── main.c
+    ├── buffer.h
+    ├── buffer.c
+    ├── parser.h
+    ├── parser.c
     └── common/
         ├── utils.c
         └── utils.h
